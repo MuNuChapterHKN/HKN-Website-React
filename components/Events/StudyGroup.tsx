@@ -9,9 +9,6 @@ export default function StudyGroup({studyGroup, index}: {studyGroup: StudyGroupP
             <div className={styles.top}>
                 <h2 className={styles.name}>{studyGroup.name}</h2>
             </div>
-            {/* <div className={styles.left}>
-                <Image className={styles.image} src={studyGroup.imageSrc} alt={studyGroup.name} width="0" height="0" sizes="100vw"/>
-            </div> */}
             <div className={styles["card-body"]}>
 
                 <div className={styles.center}>
@@ -22,12 +19,12 @@ export default function StudyGroup({studyGroup, index}: {studyGroup: StudyGroupP
                         <img className={styles.iconLocation} src="/Activities/StudyGroups/clock.png" alt="Calendar"/>
                         <text className={styles.textLocation}>{studyGroup.date}</text>
                     </div>
-                    {/*
-                    <div className={styles.location}>
-                        <img className={styles.iconLocation} src="/Activities/StudyGroups/pin.png" alt="Calendar"/>
-                        <text className={styles.textLocation}>SALA C</text>
-                    </div>
-                    */}
+                    {studyGroup.location && (
+                        <div className={styles.location}>
+                            <img className={styles.iconLocation} src="/Activities/StudyGroups/pin.png" alt="Calendar"/>
+                            <text className={styles.textLocation}>{studyGroup.location}</text>
+                        </div>
+                    )}
                     <RoundButton className={`darkButton ${styles.buttonTelegram}`} onClick={() => window.open(studyGroup.link)}>TELEGRAM</RoundButton>
                 </div>
             </div>
