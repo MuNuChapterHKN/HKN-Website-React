@@ -17,6 +17,15 @@ const nextConfig = {
     defaultLocale: 'en',
   },
   distDir: process.env.NEXT_BUILD_DIR || '.next',
+  async redirects() {
+    return [
+      {
+        source: '/People',
+        destination: '/People/People',
+        permanent: false,
+      },
+    ]
+  },
 }
 
 module.exports = nextConfig
